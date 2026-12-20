@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#dff5ff">
+<title>SINA PHONE | سینافون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f7ff;--blue:#168acb;--dark:#102b40;--muted:#648093;--glass:rgba(255,255,255,.5);--line:rgba(255,255,255,.8);--shadow:0 12px 40px rgba(45,116,153,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--dark);min-height:100vh;padding-bottom:125px;
+background:radial-gradient(circle at 10% 5%,#fff 0,transparent 28%),radial-gradient(circle at 90% 30%,#c9edff 0,transparent 35%),var(--bg);background-attachment:fixed}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid rgba(22,138,203,.55);outline-offset:2px}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;display:none}
+/* ===== شیشه iOS ===== */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.75);
+backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),var(--shadow)}
+
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.header-actions{display:flex;gap:12px;align-items:center}
+.round-btn{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.85);color:var(--dark);
+display:grid;place-items:center;padding:0;
+background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.35));
+backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 4px rgba(120,190,230,.25),0 8px 22px rgba(45,116,153,.18);transition:.2s}
+.round-btn:active{transform:scale(.92)}
+.badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff3b5c;color:#fff;
+font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.badge:empty,.badge[data-n="0"]{display:none}
+
+.hero{margin:15px auto 35px;width:88%;padding:35px;border-radius:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(25px,5vw,43px);margin:0 0 12px}
+.hero p{color:var(--muted);line-height:2;margin:0}
+.hero-mark{font-size:90px;color:#5bb7e9;font-weight:800;opacity:.7}
+.container{width:88%;margin:auto}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:35px 0 18px}
+.section-title h2{margin:0;font-size:23px}
+.search{width:100%;max-width:330px;border:1px solid #fff;border-radius:20px;padding:13px 18px;outline:none;background:rgba(255,255,255,.7)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{border:1px solid #fff;background:rgba(255,255,255,.55);padding:8px 16px;border-radius:22px;color:var(--dark);transition:.2s}
+.filter.active{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(22,138,203,.35)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.product{border-radius:28px;padding:16px;transition:.25s;background:rgba(255,255,255,.64);border:1px solid #fff;box-shadow:var(--shadow)}
+.product:hover{transform:translateY(-5px)}
+
+/* ===== تصویر سه‌بعدی گوشی ===== */
+.phone-image{height:250px;border-radius:22px;perspective:700px;
+background:radial-gradient(circle at 50% 35%,#fff 0,#e3f4ff 60%,#cfeaf9 100%);display:flex;justify-content:center;align-items:center;overflow:hidden}
+.phone-image svg,.phone-image img{height:92%;max-width:95%;object-fit:contain;transform:rotateY(-14deg) rotateX(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px rgba(30,80,120,.25))}
+.product:hover .phone-image svg,.product:hover .phone-image img,.detail-image svg,.detail-image img{transform:rotateY(10deg) rotateX(2deg) scale(1.04)}
+
+.product h3{font-size:17px;margin:15px 0 5px}
+.brand{font-size:12px;color:var(--muted)}
+.spec-short{font-size:12px;color:var(--muted);line-height:2}
+.card-actions{display:flex;gap:8px;margin-top:14px}
+.primary,.secondary{border:0;border-radius:16px;padding:10px 13px;transition:.15s}
+.primary:active,.secondary:active{transform:scale(.96)}
+.primary{background:var(--blue);color:#fff;flex:1}
+.secondary{background:#e2f4ff;color:#17638e}
+.detail{display:none;margin-top:35px;padding:25px;border-radius:28px;scroll-margin-top:15px}
+.detail.show{display:block}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.detail-image{min-height:340px;border-radius:22px;perspective:800px;background:radial-gradient(circle at 50% 35%,#fff 0,#e3f4ff 60%,#cfeaf9 100%);display:flex;align-items:center;justify-content:center}
+.detail-image svg,.detail-image img{height:320px}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table td{padding:11px 8px;border-bottom:1px solid rgba(50,120,160,.12);font-size:13px}
+.spec-table td:first-child{color:var(--muted);width:38%}
+.compare-box{padding:22px;border-radius:28px;margin-top:30px}
+.compare-selects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{width:100%;padding:12px;border:1px solid #fff;border-radius:16px;background:#fff;color:var(--dark)}
+.compare-result{overflow-x:auto;margin-top:20px}
+.compare-table{width:100%;border-collapse:collapse;min-width:500px}
+.compare-table th,.compare-table td{padding:12px;text-align:center;border-bottom:1px solid rgba(50,120,160,.15);font-size:13px}
+.compare-table th{background:rgba(255,255,255,.6)}
+.verdict{background:rgba(210,244,255,.7);padding:17px;border-radius:20px;line-height:2;margin-top:18px}
+
+/* ===== نوار پایین به سبک iOS ===== */
+.bottom-nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(92%,420px);
+display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px;border-radius:40px;z-index:20;
+background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.8);
+backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1.5px 2px rgba(255,255,255,.4),0 20px 50px rgba(30,90,130,.28)}
+.nav-item{position:relative;flex:1;border:0;background:transparent;color:#5f7b8e;display:flex;flex-direction:column;align-items:center;gap:3px;
+padding:9px 4px 7px;border-radius:30px;font-size:11px;font-weight:500;transition:.3s cubic-bezier(.3,1.4,.5,1)}
+.nav-item.active{color:#0a76ad;font-weight:700;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.55));
+box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 5px rgba(100,180,225,.3),0 6px 16px rgba(40,120,170,.22);transform:translateY(-2px) scale(1.03)}
+.nav-item:active{transform:scale(.92)}
+.nav-item .badge{top:2px;left:50%;margin-left:6px}
+
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(13,40,58,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{width:min(100%,400px);max-height:88vh;overflow:auto;border-radius:32px;padding:24px;background:rgba(245,252,255,.9);
+backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid #fff;box-shadow:inset 0 1px 1px #fff,0 20px 60px #31566a40}
+.modal h3{margin-top:0}
+.modal input{width:100%;padding:13px 15px;margin:8px 0;border:1px solid #cce8f6;border-radius:16px;outline:none;background:#fff}
+.close{float:left;width:34px;height:34px;border-radius:50%;border:0;background:rgba(22,138,203,.12);color:#17638e;font-size:20px;line-height:1}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #d6ebf5}
+footer{margin:45px auto 0;width:88%;padding:25px;border-radius:28px;line-height:2;font-size:13px}
+footer a{color:#087db8}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:600px){
+ header{padding:14px 5%}
+ .hero{width:90%;padding:23px}
+ .hero-mark{font-size:55px}
+ .container,footer{width:90%}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{padding:10px}
+ .phone-image{height:190px}
+ .product h3{font-size:14px}
+ .card-actions{flex-direction:column}
+ .compare-selects{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+ <div class="logo" id="logo"></div>
+ <div class="header-actions">
+  <button class="round-btn" id="snowBtn" aria-label="برف" onclick="toggleSnow()">
+   <svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M4.2 7l15.6 10M4.2 17L19.8 7M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/></svg>
+  </button>
+  <button class="round-btn" aria-label="ورود حساب" onclick="openModal('loginModal')">
+   <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+  </button>
+  <button class="round-btn" aria-label="سبد خرید" onclick="openCart()">
+   <svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.4l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+   <span class="badge cart-badge" data-n="0"></span>
+  </button>
+ </div>
+</header>
+
+<section class="hero glass">
+ <div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroText"></p>
+  <button class="primary" style="margin-top:18px;padding:12px 26px" onclick="goProducts(document.getElementById('navProducts'))">مشاهده محصولات</button>
+ </div>
+ <div class="hero-mark">SP</div>
+</section>
+
+<main class="container">
+ <section id="productsSection">
+  <div class="section-title">
+   <h2>گوشی‌های منتخب</h2>
+   <input class="search" id="search" type="search" placeholder="جست‌وجوی مدل گوشی..." oninput="shown=12;renderProducts()">
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="products" id="products"></div>
+ </section>
+
+ <section id="detail" class="detail glass">
+  <div class="section-title">
+   <h2 id="detailTitle">مشخصات گوشی</h2>
+   <button class="secondary" onclick="closeDetail()">بستن</button>
+  </div>
+  <div class="detail-grid">
+   <div class="detail-image" id="detailImage"></div>
+   <div><h3>مشخصات فنی</h3><table class="spec-table" id="specTable"></table></div>
+  </div>
+  <div class="verdict" id="phoneVerdict"></div>
+  <p style="font-size:12px;color:#648093">توجه: مشخصات ممکن است بر اساس نسخه منطقه‌ای یا ظرفیت حافظه متفاوت باشد.</p>
+ </section>
+
+ <section class="compare-box glass" id="compareSection">
+  <div class="section-title"><h2>مقایسه تخصصی گوشی‌ها</h2></div>
+  <div class="compare-selects">
+   <select id="phoneA" aria-label="گوشی اول" onchange="comparePhones()"></select>
+   <select id="phoneB" aria-label="گوشی دوم" onchange="comparePhones()"></select>
+  </div>
+  <div class="compare-result" id="compareResult"></div>
+  <div class="verdict" id="compareVerdict">دو گوشی را انتخاب کنید تا نتیجه مقایسه نمایش داده شود.</div>
+ </section>
+</main>
+
+<footer class="glass" id="contact">
+ <h3>ارتباط با سینافون</h3>
+ <p>تلفن تماس: <a id="fPhone"></a></p>
+ <p id="fAddr"></p>
+ <p id="fCopy"></p>
+</footer>
+
+<nav class="bottom-nav" aria-label="منوی اصلی">
+ <button class="nav-item active" id="navHome" onclick="goHome(this)">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg><span>خانه</span>
+ </button>
+ <button class="nav-item" id="navProducts" onclick="goProducts(this)">
+  <svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span>محصولات</span>
+ </button>
+ <button class="nav-item" id="navCart" onclick="openCart()">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.4l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>سبد خرید</span>
+  <span class="badge cart-badge" data-n="0"></span>
+ </button>
+ <button class="nav-item" id="navAccount" onclick="openModal('loginModal')">
+  <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>حساب</span>
+ </button>
+</nav>
+
+<div class="modal-bg" id="loginModal" onclick="outsideClose(event,'loginModal')">
+ <div class="modal" role="dialog" aria-modal="true" aria-label="ورود">
+  <button class="close" aria-label="بستن" onclick="closeModal('loginModal')">×</button>
+  <h3>ورود به حساب کاربری</h3>
+  <p style="color:#648093;font-size:13px">برای ورود شماره موبایل خود را وارد کنید.</p>
+  <input id="loginPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="شماره موبایل، مثلاً 09123456789">
+  <button class="primary" style="width:100%" onclick="login()">ادامه</button>
+  <p id="loginMessage" style="font-size:12px;color:#648093"></p>
+ </div>
+</div>
+
+<div class="modal-bg" id="cartModal" onclick="outsideClose(event,'cartModal')">
+ <div class="modal" role="dialog" aria-modal="true" aria-label="سبد خرید">
+  <button class="close" aria-label="بستن" onclick="closeModal('cartModal')">×</button>
+  <h3>سبد خرید</h3>
+  <div id="cartItems"></div>
+  <p style="font-size:12px;color:#648093">ثبت سفارش و پرداخت آنلاین در این نسخه فعال نیست.</p>
+ </div>
+</div>
+
+<script>
+/* ======== بخش ۱: اطلاعات فروشگاه و گوشی‌ها (اینجا ویرایش کنید) ======== */
+/* =====================================================
+   سینافون - فایل اطلاعات سایت
+   فقط همین فایل را برای تغییر متن‌ها و افزودن گوشی ویرایش کنید.
+   ===================================================== */
+const SITE={
+ name:"SINA PHONE",            // نام فروشگاه (کلمه آخر آبی می‌شود)
+ heroTitle:"دنیای هوشمند، انتخاب هوشمندانه",
+ heroText:"مشخصات تخصصی، بررسی و مقایسه گوشی‌های روز دنیا",
+ phone:"09149071982",
+ address:"ایران، تبریز، عباسی",
+ brandNames:{Samsung:"سامسونگ",Xiaomi:"شیائومی",Apple:"اپل",Google:"گوگل",OnePlus:"وان‌پلاس",Nothing:"ناتینگ",Honor:"آنر",Oppo:"اوپو",Vivo:"ویوو",Realme:"ریلمی",Motorola:"موتورولا"}  // نام فارسی دکمه‌های فیلتر؛ برند جدید بدون اسم فارسی با نام انگلیسی نمایش داده می‌شود
+};
+
+/* برای افزودن گوشی جدید: از صفحه admin.html کد بسازید و اینجا قبل از ] آخر (با ویرگول) paste کنید.
+   عکس واقعی: مسیرش را در image بنویسید، مثلاً "img/s25.png". خالی باشد رندر سه‌بعدی خودکار ساخته می‌شود. */
+const phones=[
+{id:1,name:"Samsung Galaxy S25 Ultra",brand:"Samsung",image:"",look:{a:"#aab4be",b:"#4d5963",cam:"tri"},
+ screen:"6.9 اینچ Dynamic AMOLED 2X",resolution:"3120 × 1440",refresh:"1 تا 120 هرتز",cpu:"Snapdragon 8 Elite for Galaxy",ram:"12 گیگابایت",
+ storage:"256 / 512 گیگابایت و 1 ترابایت",camera:"200 + 50 + 50 + 10 مگاپیکسل",selfie:"12 مگاپیکسل",battery:"5000 میلی‌آمپر ساعت",
+ charging:"45 وات سیمی، شارژ بی‌سیم",os:"Android 15 / One UI 7 در زمان عرضه",protection:"IP68، Gorilla Armor 2",weight:"حدود 218 گرم",
+ score:{camera:98,performance:99,screen:99,battery:88},
+ verdict:"انتخاب بسیار قدرتمند برای عکاسی، زوم، نمایشگر بزرگ و کارهای سنگین. قلم S Pen و امکانات نرم‌افزاری از مزیت‌های مهم آن است."},
+{id:2,name:"Xiaomi 15 Ultra",brand:"Xiaomi",image:"",look:{a:"#3a3f48",b:"#0d0f12",cam:"xiaomi"},
+ screen:"6.73 اینچ LTPO AMOLED",resolution:"3200 × 1440",refresh:"1 تا 120 هرتز",cpu:"Snapdragon 8 Elite",ram:"12 / 16 گیگابایت",
+ storage:"256 / 512 گیگابایت و 1 ترابایت",camera:"50 + 50 + 50 + 200 مگاپیکسل",selfie:"32 مگاپیکسل",battery:"حدود 5410 میلی‌آمپر ساعت (نسخه جهانی)",
+ charging:"90 وات سیمی، 80 وات بی‌سیم",os:"Android 15 / HyperOS 2 در زمان عرضه",protection:"IP68",weight:"حدود 226 گرم",
+ score:{camera:100,performance:98,screen:98,battery:91},
+ verdict:"گزینه‌ای ویژه برای علاقه‌مندان به عکاسی حرفه‌ای، به‌خصوص زوم و دوربین تله‌فوتو. مشخصات باتری و شارژ ممکن است با نسخه بازار چین تفاوت داشته باشد."},
+{id:3,name:"iPhone 17 Pro Max",brand:"Apple",image:"",look:{a:"#f0985a",b:"#b9561f",cam:"iphone"},
+ screen:"6.9 اینچ Super Retina XDR OLED",resolution:"2868 × 1320",refresh:"ProMotion تا 120 هرتز",cpu:"Apple A19 Pro",ram:"12 گیگابایت (گزارش‌شده)",
+ storage:"256 / 512 گیگابایت، 1 و 2 ترابایت",camera:"سه دوربین 48 مگاپیکسلی",selfie:"18 مگاپیکسل",battery:"باتری داخلی؛ ظرفیت بسته به نسخه",
+ charging:"USB-C و MagSafe",os:"iOS 26 در زمان عرضه",protection:"IP68",weight:"حدود 233 گرم",
+ score:{camera:98,performance:100,screen:98,battery:95},
+ verdict:"مناسب کسانی که عملکرد سریع، فیلم‌برداری، اکوسیستم اپل و پشتیبانی نرم‌افزاری طولانی می‌خواهند. جزئیات نسخه و بازار فروش باید هنگام خرید بررسی شود."},
+{id:4,name:"Samsung Galaxy A56",brand:"Samsung",image:"",look:{a:"#c4cdf0",b:"#7f8fc9",cam:"tri"},
+ screen:"6.7 اینچ Super AMOLED",resolution:"2340 × 1080",refresh:"120 هرتز",cpu:"Exynos 1580",ram:"8 / 12 گیگابایت",
+ storage:"128 / 256 گیگابایت",camera:"50 + 12 + 5 مگاپیکسل",selfie:"12 مگاپیکسل",battery:"5000 میلی‌آمپر ساعت",charging:"45 وات سیمی",
+ os:"Android 15 / One UI 7 در زمان عرضه",protection:"IP67",weight:"198 گرم",
+ score:{camera:78,performance:77,screen:86,battery:87},
+ verdict:"انتخاب متعادل در میان‌رده‌ها؛ مناسب استفاده روزمره، نمایشگر باکیفیت و پشتیبانی نرم‌افزاری مناسب. برای بازی‌های بسیار سنگین، پرچمدارها قوی‌ترند."},
+{id:5,name:"Redmi Note 14 Pro",brand:"Xiaomi",image:"",look:{a:"#8d7be6",b:"#3f3496",cam:"redmi"},
+ screen:"6.67 اینچ AMOLED",resolution:"نسخه 4G و 5G متفاوت است",refresh:"120 هرتز",
+ cpu:"Helio G100 Ultra در نسخه 4G؛ Dimensity 7300 Ultra در نسخه 5G",ram:"8 / 12 گیگابایت بسته به نسخه",storage:"128 / 256 / 512 گیگابایت",
+ camera:"دوربین اصلی 200 مگاپیکسل در نسخه‌های Pro",selfie:"20 مگاپیکسل در نسخه‌های رایج",battery:"حدود 5500 میلی‌آمپر در نسخه 4G؛ ظرفیت نسخه 5G متفاوت",
+ charging:"45 وات در نسخه 4G؛ بسته به نسخه",os:"Android 14 در زمان عرضه اولیه",protection:"بسته به نسخه، IP64 یا IP68",weight:"بسته به نسخه متفاوت",
+ score:{camera:79,performance:72,screen:85,battery:88},
+ verdict:"برای خرید حتماً نسخه 4G یا 5G را مشخص کنید. نام یکسان، به معنی سخت‌افزار یکسان نیست. نسخه 5G برای ارتباطات و عملکرد پردازشی انتخاب متفاوتی است."},
+{id:6,name:"iPhone 16 Pro",brand:"Apple",image:"",look:{a:"#e3d0b4",b:"#a38b6c",cam:"iphone"},
+ screen:"6.3 اینچ Super Retina XDR OLED",resolution:"2622 × 1206",refresh:"ProMotion تا 120 هرتز",cpu:"Apple A18 Pro",ram:"8 گیگابایت",
+ storage:"128 / 256 / 512 گیگابایت و 1 ترابایت",camera:"48 + 48 + 12 مگاپیکسل",selfie:"12 مگاپیکسل",battery:"باتری داخلی",charging:"USB-C و MagSafe",
+ os:"iOS 18 در زمان عرضه",protection:"IP68",weight:"199 گرم",
+ score:{camera:91,performance:94,screen:94,battery:78},
+ verdict:"پرچمدار جمع‌وجورتر اپل با دوربین قدرتمند، پردازنده سریع و نمایشگر باکیفیت. برای کسانی مناسب است که اندازه کوچک‌تر از Pro Max می‌خواهند."}
+];
+
+/* مدل‌های ۲۰۲۴ به بعد (دسته اول). فرمت هر خط:
+   برند|نام|نمایشگر|پردازنده|رم|حافظه|دوربین|باتری|شارژ|امتیاز(دوربین,پردازش,نمایشگر,باتری)
+   برای افزودن گوشی ساده: یک خط جدید همین‌جا بنویسید (شناسه خودکار است). */
+const RAW=`
+Samsung|Samsung Galaxy S24|6.2 اینچ Dynamic AMOLED 2X، 120Hz|Exynos 2400 / Snapdragon 8 Gen 3 (بسته به بازار)|8 GB|128/256/512 GB|50+12+10 MP|4000 mAh|25W|88,92,93,70
+Samsung|Samsung Galaxy S24+|6.7 اینچ Dynamic AMOLED 2X، 120Hz|Exynos 2400|12 GB|256/512 GB|50+12+10 MP|4900 mAh|45W|89,93,95,80
+Samsung|Samsung Galaxy S24 Ultra|6.8 اینچ Dynamic AMOLED 2X، 120Hz|Snapdragon 8 Gen 3 for Galaxy|12 GB|256/512 GB و 1TB|200+50+12+10 MP|5000 mAh|45W|96,96,97,86
+Samsung|Samsung Galaxy S24 FE|6.7 اینچ Dynamic AMOLED 2X، 120Hz|Exynos 2400e|8 GB|128/256/512 GB|50+12+8 MP|4700 mAh|25W|84,85,90,82
+Samsung|Samsung Galaxy S25|6.2 اینچ Dynamic AMOLED 2X، 120Hz|Snapdragon 8 Elite for Galaxy|12 GB|128/256/512 GB|50+12+10 MP|4000 mAh|25W|90,97,94,74
+Samsung|Samsung Galaxy S25+|6.7 اینچ Dynamic AMOLED 2X، 120Hz|Snapdragon 8 Elite for Galaxy|12 GB|256/512 GB|50+12+10 MP|4900 mAh|45W|90,97,96,82
+Samsung|Samsung Galaxy S25 Edge|6.7 اینچ Dynamic AMOLED 2X، 120Hz|Snapdragon 8 Elite for Galaxy|12 GB|256/512 GB و 1TB|200+12 MP|3900 mAh|25W|88,97,95,68
+Samsung|Samsung Galaxy S25 FE|6.7 اینچ Dynamic AMOLED 2X، 120Hz|Exynos 2400|8 GB|128/256/512 GB|50+12+8 MP|4900 mAh|45W|84,86,91,84
+Samsung|Samsung Galaxy Z Fold6|7.6 اینچ تاشو + 6.3 اینچ بیرونی، 120Hz|Snapdragon 8 Gen 3 for Galaxy|12 GB|256/512 GB و 1TB|50+12+10 MP|4400 mAh|25W|88,94,96,76
+Samsung|Samsung Galaxy Z Flip6|6.7 اینچ تاشو AMOLED، 120Hz|Snapdragon 8 Gen 3 for Galaxy|12 GB|256/512 GB|50+12 MP|4000 mAh|25W|82,94,92,70
+Samsung|Samsung Galaxy Z Fold7|8.0 اینچ تاشو + 6.5 اینچ بیرونی، 120Hz|Snapdragon 8 Elite for Galaxy|12/16 GB|256/512 GB و 1TB|200+12+10 MP|4400 mAh|25W|92,97,97,78
+Samsung|Samsung Galaxy Z Flip7|6.9 اینچ تاشو AMOLED، 120Hz|Exynos 2500|12 GB|256/512 GB|50+12 MP|4300 mAh|25W|84,93,94,72
+Samsung|Samsung Galaxy A55 5G|6.6 اینچ Super AMOLED، 120Hz|Exynos 1480|8/12 GB|128/256 GB|50+12+5 MP|5000 mAh|25W|80,76,88,87
+Samsung|Samsung Galaxy A35 5G|6.6 اینچ Super AMOLED، 120Hz|Exynos 1380|6/8 GB|128/256 GB|50+8+5 MP|5000 mAh|25W|74,68,86,87
+Samsung|Samsung Galaxy A36 5G|6.7 اینچ Super AMOLED، 120Hz|Snapdragon 6 Gen 3|6/8/12 GB|128/256 GB|50+8+5 MP|5000 mAh|45W|78,74,87,87
+Samsung|Samsung Galaxy A26 5G|6.7 اینچ Super AMOLED، 120Hz|Exynos 1380|6/8 GB|128/256 GB|50+8+2 MP|5000 mAh|25W|72,68,86,87
+Samsung|Samsung Galaxy A16|6.7 اینچ Super AMOLED، 90Hz|Helio G99 (4G) / Dimensity 6300 (5G)|4/6/8 GB|128/256 GB|50+5+2 MP|5000 mAh|25W|66,58,80,87
+Xiaomi|Xiaomi 14|6.36 اینچ LTPO AMOLED، 120Hz|Snapdragon 8 Gen 3|12 GB|256/512 GB|50+50+50 MP|4610 mAh|90W|94,97,95,82
+Xiaomi|Xiaomi 14 Ultra|6.73 اینچ LTPO AMOLED، 120Hz|Snapdragon 8 Gen 3|16 GB|512 GB|50+50+50+50 MP|5000 mAh|90W|99,97,97,86
+Xiaomi|Xiaomi 14T|6.67 اینچ AMOLED، 144Hz|Dimensity 8300 Ultra|12 GB|256/512 GB|50+50+12 MP|5000 mAh|67W|88,82,92,88
+Xiaomi|Xiaomi 14T Pro|6.67 اینچ AMOLED، 144Hz|Dimensity 9300+|12/16 GB|256/512 GB و 1TB|50+50+12 MP|5000 mAh|120W|92,94,93,88
+Xiaomi|Xiaomi 15|6.36 اینچ LTPO AMOLED، 120Hz|Snapdragon 8 Elite|12 GB|256/512 GB|50+50+50 MP|حدود 5240 mAh (نسخه جهانی)|90W|95,98,95,84
+Xiaomi|Redmi Note 13 Pro+ 5G|6.67 اینچ AMOLED، 120Hz|Dimensity 7200 Ultra|8/12 GB|256/512 GB|200+8+2 MP|5000 mAh|120W|80,70,86,88
+Xiaomi|Redmi Note 13 Pro 4G|6.67 اینچ AMOLED، 120Hz|Helio G99 Ultra|8/12 GB|128/256/512 GB|200+8+2 MP|5100 mAh|67W|79,58,86,87
+Xiaomi|Redmi Note 14 Pro+ 5G|6.67 اینچ AMOLED، 120Hz|Snapdragon 7s Gen 3|8/12 GB|256/512 GB|50+50+8 MP|5110 mAh|90W|82,76,88,88
+Xiaomi|Redmi Note 14 4G|6.67 اینچ AMOLED، 120Hz|Helio G99 Ultra|6/8 GB|128/256 GB|108+2 MP|5500 mAh|33W|72,56,84,90
+Xiaomi|Redmi 14C|6.88 اینچ LCD، 120Hz|Helio G81 Ultra|4/6/8 GB|128/256 GB|50 MP|5160 mAh|18W|58,38,70,88
+Xiaomi|POCO F6|6.67 اینچ AMOLED، 120Hz|Snapdragon 8s Gen 3|8/12 GB|256/512 GB|50+8 MP|5000 mAh|90W|80,88,90,87
+Xiaomi|POCO F6 Pro|6.67 اینچ AMOLED، 120Hz|Snapdragon 8 Gen 2|12/16 GB|256/512 GB و 1TB|50+8+2 MP|5000 mAh|120W|82,92,95,87
+Xiaomi|POCO X6 Pro|6.67 اینچ AMOLED، 120Hz|Dimensity 8300 Ultra|8/12 GB|256/512 GB|64+8+2 MP|5000 mAh|67W|76,82,88,88
+Xiaomi|POCO X7 Pro|6.67 اینچ AMOLED، 120Hz|Dimensity 8400 Ultra|8/12 GB|256/512 GB|50+8 MP|6000 mAh|90W|78,86,88,92
+Xiaomi|POCO F7 Pro|6.67 اینچ AMOLED، 120Hz|Snapdragon 8 Gen 3|12/16 GB|256/512 GB|50+8 MP|6000 mAh|90W|80,93,95,92
+Apple|iPhone 16|6.1 اینچ Super Retina XDR OLED، 60Hz|Apple A18|8 GB|128/256/512 GB|48+12 MP|-|USB-C و MagSafe|90,92,90,84
+Apple|iPhone 16 Plus|6.7 اینچ Super Retina XDR OLED، 60Hz|Apple A18|8 GB|128/256/512 GB|48+12 MP|-|USB-C و MagSafe|90,92,90,90
+Apple|iPhone 16 Pro Max|6.9 اینچ Super Retina XDR، ProMotion 120Hz|Apple A18 Pro|8 GB|256/512 GB و 1TB|48+48+12 MP|-|USB-C و MagSafe|96,96,98,96
+Apple|iPhone 16e|6.1 اینچ Super Retina XDR OLED، 60Hz|Apple A18|8 GB|128/256/512 GB|48 MP|-|USB-C|76,90,88,85
+Apple|iPhone 17|6.3 اینچ Super Retina XDR، ProMotion 120Hz|Apple A19|8 GB|256/512 GB|48+48 MP|-|USB-C و MagSafe|92,95,94,88
+Apple|iPhone Air|6.5 اینچ Super Retina XDR، ProMotion 120Hz|Apple A19 Pro|12 GB|256/512 GB و 1TB|48 MP|-|USB-C و MagSafe|85,96,95,72
+Apple|iPhone 17 Pro|6.3 اینچ Super Retina XDR، ProMotion 120Hz|Apple A19 Pro|12 GB|256/512 GB و 1TB|48+48+48 MP|-|USB-C و MagSafe|97,98,97,90
+Google|Google Pixel 9|6.3 اینچ Actua OLED، 120Hz|Google Tensor G4|12 GB|128/256 GB|50+48 MP|4700 mAh|27W|92,84,92,80
+Google|Google Pixel 9 Pro|6.3 اینچ LTPO OLED، 120Hz|Google Tensor G4|16 GB|128/256/512 GB و 1TB|50+48+48 MP|4700 mAh|27W|95,85,95,80
+Google|Google Pixel 9 Pro XL|6.8 اینچ LTPO OLED، 120Hz|Google Tensor G4|16 GB|128/256/512 GB و 1TB|50+48+48 MP|5060 mAh|37W|95,85,96,86
+Google|Google Pixel 9a|6.3 اینچ pOLED، 120Hz|Google Tensor G4|8 GB|128/256 GB|48+13 MP|5100 mAh|23W|88,80,90,88
+Google|Google Pixel 10|6.3 اینچ OLED، 120Hz|Google Tensor G5|12 GB|128/256 GB|48+13+10.8 MP|4970 mAh|29W|93,88,93,82
+OnePlus|OnePlus 12|6.82 اینچ LTPO AMOLED، 120Hz|Snapdragon 8 Gen 3|12/16 GB|256/512 GB|50+48+64 MP|5400 mAh|100W|90,97,97,90
+OnePlus|OnePlus 13|6.82 اینچ LTPO AMOLED، 120Hz|Snapdragon 8 Elite|12/16/24 GB|256/512 GB و 1TB|50+50+50 MP|6000 mAh|100W|93,98,98,95
+OnePlus|OnePlus 13R|6.78 اینچ AMOLED، 120Hz|Snapdragon 8 Gen 3|12/16 GB|256/512 GB|50+50+8 MP|6000 mAh|80W|85,94,94,93
+Nothing|Nothing Phone (2a)|6.7 اینچ AMOLED، 120Hz|Dimensity 7200 Pro|8/12 GB|128/256 GB|50+50 MP|5000 mAh|45W|78,72,87,87
+Nothing|Nothing Phone (3)|6.67 اینچ AMOLED، 120Hz|Snapdragon 8s Gen 4|12/16 GB|256/512 GB|50+50+50 MP|5150 mAh|65W|88,88,92,88
+Honor|Honor Magic6 Pro|6.8 اینچ LTPO OLED، 120Hz|Snapdragon 8 Gen 3|12/16 GB|256/512 GB و 1TB|50+180+50 MP|5600 mAh|80W|94,96,97,92
+Honor|Honor Magic7 Pro|6.8 اینچ LTPO OLED، 120Hz|Snapdragon 8 Elite|12 GB|256/512 GB|50+50+200 MP|5270 mAh|100W|94,98,97,90
+Oppo|Oppo Find X8 Pro|6.78 اینچ LTPO AMOLED، 120Hz|Dimensity 9400|12/16 GB|256/512 GB|50+50+50+50 MP|5910 mAh|80W|97,97,97,93
+Vivo|vivo X200 Pro|6.78 اینچ LTPO AMOLED، 120Hz|Dimensity 9400|12/16 GB|256/512 GB|50+200+50 MP|6000 mAh|90W|97,97,97,93
+Realme|Realme GT 7 Pro|6.78 اینچ LTPO AMOLED، 120Hz|Snapdragon 8 Elite|12/16 GB|256/512 GB|50+50+8 MP|5800 mAh|120W|90,98,97,92
+Motorola|Motorola Edge 50 Pro|6.7 اینچ pOLED، 144Hz|Snapdragon 7 Gen 3|12 GB|256/512 GB|50+13+10 MP|4500 mAh|125W|80,76,90,82
+`;
+(function(){
+ const pal=[["#aab4be","#4d5963"],["#3a3f48","#0d0f12"],["#c4cdf0","#7f8fc9"],["#e3d0b4","#a38b6c"],["#8d7be6","#3f3496"],["#9ad1b8","#3f8a6c"],["#f0985a","#b9561f"],["#e8e6e1","#b5b0a5"]];
+ const lab={camera:"دوربین",performance:"قدرت پردازش",screen:"نمایشگر",battery:"باتری"};
+ RAW.trim().split("\n").forEach((l,i)=>{
+  const [brand,name,screen,cpu,ram,storage,camera,battery,charging,sc]=l.split("|");
+  const [c,p,s,b]=sc.split(",").map(Number),score={camera:c,performance:p,screen:s,battery:b};
+  const avg=(c+p+s+b)/4,cls=avg>=93?"پرچمدار قدرتمند":avg>=85?"رده‌بالا":avg>=76?"میان‌رده":"اقتصادی";
+  const best=Object.keys(score).sort((x,y)=>score[y]-score[x])[0];
+  let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))>>>0;
+  const col=pal[h%pal.length],cam=brand==="Apple"?"iphone":brand==="Samsung"?"tri":/Redmi|POCO|Google|Nothing/.test(name)?"redmi":brand==="Xiaomi"?"xiaomi":"tri";
+  phones.push({id:101+i,name,brand,image:"",look:{a:col[0],b:col[1],cam},screen,resolution:"-",refresh:"-",cpu,ram,storage,camera,selfie:"-",battery,charging,os:"-",protection:"-",weight:"-",score,
+   verdict:`${name} در دسته «${cls}» قرار می‌گیرد و نقطه قوت اصلی آن «${lab[best]}» است. مشخصات بر اساس نسخه جهانی و تقریبی است؛ پیش از خرید، نسخه و بازار دستگاه را بررسی کنید.`});
+ });
+})();
+
+/* ===== گوشی‌های خودتان را اینجا بین [ و ] بگذارید (کد را از admin.html بسازید) ===== */
+const MY_PHONES=[
+];
+phones.push(...MY_PHONES);
+/* ======== پایان بخش اطلاعات ======== */
+</script>
+<script>
+let filter="همه",cart=[],uid=0,shown=12;
+try{cart=JSON.parse(localStorage.getItem("sp_cart")||"[]").filter(id=>phones.some(p=>p.id===id))}catch(e){cart=[]}
+const $=id=>document.getElementById(id);
+
+/* ===== رندر سه‌بعدی گوشی (SVG) ===== */
+function lens(x,y,r){
+ return `<circle cx="${x}" cy="${y}" r="${r}" fill="#1a1f26" stroke="#8b949c" stroke-width="1.6"/>
+ <circle cx="${x}" cy="${y}" r="${r*.68}" fill="url(#lg${uid})"/>
+ <circle cx="${x-r*.25}" cy="${y-r*.28}" r="${r*.16}" fill="#fff" opacity=".75"/>`;
+}
+function camera(c){
+ if(c==="tri")return lens(66,42,11)+lens(66,72,11)+lens(66,102,11)+`<circle cx="92" cy="42" r="4" fill="#d9dde2"/>`;
+ if(c==="xiaomi")return `<rect x="52" y="30" width="72" height="72" rx="20" fill="#14181d" stroke="#6f7881" stroke-width="2"/>`+lens(88,66,22)+lens(66,48,7)+lens(110,48,7)+lens(66,86,7)+`<circle cx="110" cy="86" r="4" fill="#f3f3f3"/>`;
+ if(c==="iphone")return `<rect x="52" y="30" width="68" height="68" rx="18" fill="rgba(255,255,255,.28)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>`+lens(70,48,10)+lens(102,48,10)+lens(86,80,10)+`<circle cx="104" cy="82" r="3.5" fill="#fff"/>`;
+ return `<rect x="52" y="30" width="46" height="62" rx="14" fill="#16191e" stroke="#6f7881" stroke-width="1.6"/>`+lens(75,48,10)+lens(75,76,10)+`<circle cx="108" cy="40" r="3.5" fill="#fff"/>`;
+}
+function phoneSVG(p){
+ uid++;const l=p.look,i=uid;
+ return `<svg viewBox="0 0 200 340" role="img" aria-label="${p.name}" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="b${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l.a}"/><stop offset="1" stop-color="${l.b}"/></linearGradient>
+  <linearGradient id="e${i}" x1="0" x2="1"><stop offset="0" stop-color="${l.b}"/><stop offset="1" stop-color="#1b232b"/></linearGradient>
+  <linearGradient id="s${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+  <radialGradient id="lg${i}" cx=".35" cy=".3"><stop offset="0" stop-color="#5b6fa8"/><stop offset=".45" stop-color="#1c2540"/><stop offset="1" stop-color="#05070c"/></radialGradient>
+  <filter id="bl${i}"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <ellipse cx="100" cy="326" rx="62" ry="8" fill="#1b4666" opacity=".3" filter="url(#bl${i})"/>
+ <rect x="50" y="14" width="112" height="304" rx="26" fill="url(#e${i})"/>
+ <rect x="46" y="12" width="112" height="304" rx="26" fill="#10161c"/>
+ <rect x="42" y="10" width="112" height="304" rx="26" fill="url(#b${i})"/>
+ <rect x="42" y="10" width="112" height="304" rx="26" fill="url(#s${i})"/>
+ <rect x="43.5" y="11.5" width="109" height="301" rx="24.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>
+ <g transform="translate(-4,-4) scale(1.06) translate(2,2)">${camera(l.cam)}</g>
+ <rect x="154" y="90" width="3" height="34" rx="1.5" fill="#0b0f13"/>
+ <rect x="154" y="140" width="3" height="52" rx="1.5" fill="#0b0f13"/>
+ </svg>`;
+}
+function phoneVisual(p){
+ if(p.image)return `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML=phoneSVG(phones.find(x=>x.id===${p.id}))">`;
+ return phoneSVG(p);
+}
+
+function renderProducts(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=phones.filter(p=>(filter==="همه"||p.brand===filter)&&p.name.toLowerCase().includes(q));
+ $("products").innerHTML=list.length?list.slice(0,shown).map(p=>`
+  <article class="product">
+   <div class="phone-image">${phoneVisual(p)}</div>
+   <h3>${p.name}</h3><div class="brand">${p.brand}</div>
+   <div class="spec-short">${p.screen}<br>${p.cpu}<br>دوربین: ${p.camera}</div>
+   <div class="card-actions">
+    <button class="primary" onclick="showDetail(${p.id})">مشاهده مشخصات</button>
+    <button class="secondary" onclick="addCart(${p.id})">افزودن +</button>
+   </div>
+  </article>`).join("")+(list.length>shown?`<button class="primary" style="grid-column:1/-1;padding:14px" onclick="shown+=12;renderProducts()">نمایش بیشتر (${list.length-shown} مدل دیگر)</button>`:""):`<div class="empty" style="grid-column:1/-1">محصولی پیدا نشد.</div>`;
+}
+function setFilter(v,el){
+ filter=v;shown=12;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");renderProducts();
+}
+function showDetail(id){
+ const p=phones.find(x=>x.id===id);
+ $("detailTitle").textContent=p.name;
+ $("detailImage").innerHTML=phoneVisual(p);
+ const s={"نمایشگر":p.screen,"رزولوشن":p.resolution,"نرخ نوسازی":p.refresh,"پردازنده":p.cpu,"رم":p.ram,"حافظه داخلی":p.storage,
+ "دوربین اصلی":p.camera,"دوربین سلفی":p.selfie,"باتری":p.battery,"شارژ":p.charging,"سیستم عامل":p.os,"مقاومت":p.protection,"وزن":p.weight};
+ $("specTable").innerHTML=Object.entries(s).filter(([k,v])=>v&&v!=="-").map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+ $("phoneVerdict").innerHTML="<b>بررسی کلی:</b> "+p.verdict;
+ const d=$("detail");d.classList.add("show");d.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeDetail(){$("detail").classList.remove("show")}
+
+function setupCompare(){
+ const o=phones.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+ $("phoneA").innerHTML=o;$("phoneB").innerHTML=o;$("phoneB").value="2";comparePhones();
+}
+function comparePhones(){
+ const a=phones.find(p=>p.id==$("phoneA").value),b=phones.find(p=>p.id==$("phoneB").value);
+ if(!a||!b)return;
+ const rows=[["نمایشگر","screen"],["رزولوشن","resolution"],["پردازنده","cpu"],["رم","ram"],["حافظه","storage"],["دوربین","camera"],["باتری","battery"],["شارژ","charging"],["سیستم عامل","os"],["مقاومت","protection"],["وزن","weight"]];
+ $("compareResult").innerHTML=`<table class="compare-table"><tr><th>مشخصات</th><th>${a.name}</th><th>${b.name}</th></tr>
+ ${rows.map(r=>`<tr><td>${r[0]}</td><td>${a[r[1]]}</td><td>${b[r[1]]}</td></tr>`).join("")}</table>`;
+ let sa=0,sb=0;
+ const res=[["دوربین","camera"],["قدرت پردازش","performance"],["نمایشگر","screen"],["باتری","battery"]].map(([l,k])=>{
+  const x=a.score[k],y=b.score[k];sa+=x;sb+=y;
+  return `${l}: <b>${x>y?a.name:x<y?b.name:"برابر"}</b> (${x} - ${y})`;
+ });
+ const w=sa>sb?a:sb>sa?b:null;
+ $("compareVerdict").innerHTML=`<b>نتیجه مقایسه:</b><br>${res.join("<br>")}
+ <hr style="border:0;border-top:1px solid #b9dce9"><b>${w?"برتری امتیازی با "+w.name:"امتیاز کلی برابر است."}</b><br>
+ این امتیازها ارزیابی تقریبی برای مقایسه هستند، نه نتیجه آزمایشگاه مستقل. انتخاب نهایی به نوع استفاده، قیمت روز، نسخه دستگاه و سلیقه شما بستگی دارد.`;
+}
+
+/* ===== سبد خرید ===== */
+function saveCart(){
+ try{localStorage.setItem("sp_cart",JSON.stringify(cart))}catch(e){}
+ document.querySelectorAll(".cart-badge").forEach(b=>{b.textContent=cart.length||"";b.dataset.n=cart.length});
+}
+function addCart(id){if(!cart.includes(id))cart.push(id);saveCart()}
+function openCart(){
+ $("cartItems").innerHTML=cart.length?cart.map(id=>{
+  const p=phones.find(x=>x.id===id);
+  return `<div class="cart-item"><span>${p.name}</span><button class="secondary" onclick="removeCart(${id})">حذف</button></div>`;
+ }).join(""):`<div class="empty">سبد خرید شما خالی است.</div>`;
+ openModal("cartModal");
+}
+function removeCart(id){cart=cart.filter(x=>x!==id);saveCart();openCart()}
+
+/* ===== مودال و ناوبری ===== */
+const navFor={loginModal:"navAccount",cartModal:"navCart"};
+function openModal(id){$(id).classList.add("show");setActive(navFor[id])}
+function closeModal(id){$(id).classList.remove("show");setActive(window.scrollY>200?"navProducts":"navHome")}
+function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")["loginModal","cartModal"].forEach(id=>$(id).classList.contains("show")&&closeModal(id))});
+function login(){
+ const v=$("loginPhone").value.trim().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+ $("loginMessage").textContent=/^09\d{9}$/.test(v)?"شماره وارد شد. سامانه پیامک و احراز هویت هنوز به سایت متصل نشده است.":"شماره موبایل معتبر وارد کنید.";
+}
+function goHome(){setActive("navHome");window.scrollTo({top:0,behavior:"smooth"})}
+function goProducts(){setActive("navProducts");$("productsSection").scrollIntoView({behavior:"smooth"})}
+function setActive(id){
+ document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.id===id));
+}
+function applySite(){
+ const w=SITE.name.trim().split(" "),last=w.pop();
+ $("logo").innerHTML=w.join(" ")+" <span>"+last+"</span>";
+ $("heroTitle").textContent=SITE.heroTitle;$("heroText").textContent=SITE.heroText;
+ const f=$("fPhone");f.textContent=SITE.phone;f.href="tel:"+SITE.phone;
+ $("fAddr").textContent="نشانی: "+SITE.address;$("fCopy").textContent="© "+SITE.name;
+ document.title=SITE.name;
+}
+function buildFilters(){
+ const brands=[...new Set(phones.map(p=>p.brand))];
+ $("filters").innerHTML=["همه",...brands].map((b,i)=>`<button class="filter${i?"":" active"}" data-b="${b}">${SITE.brandNames[b]||b}</button>`).join("");
+ $("filters").onclick=e=>{const el=e.target.closest(".filter");if(el)setFilter(el.dataset.b,el)};
+}
+(function(){
+ const cv=$("snow"),cx=cv.getContext("2d");let W,H,fl=[],raf=0,on=true;
+ try{on=localStorage.getItem("sp_snow")!=="0"}catch(e){}
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)on=false;
+ const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3.2,v:.5+Math.random()*1.1,d:Math.random()*6.28,s:.4+Math.random()*.8,a:Math.random()*6.28,w:(Math.random()-.5)*.03});
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;fl=Array.from({length:Math.min(110,Math.floor(W/9))},mk)}
+ function draw(){
+  cx.clearRect(0,0,W,H);cx.lineCap="round";
+  for(const f of fl){
+   f.d+=.01*f.s;f.y+=f.v*(f.r/3+.4);f.x+=Math.sin(f.d)*.6;
+   if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+   if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
+   f.a+=f.w;const r=f.r*1.8;
+   cx.save();cx.translate(f.x,f.y);cx.rotate(f.a);cx.beginPath();
+   for(let i=0;i<6;i++){
+    cx.rotate(Math.PI/3);
+    cx.moveTo(0,0);cx.lineTo(r,0);
+    cx.moveTo(r*.55,0);cx.lineTo(r*.82,r*.3);
+    cx.moveTo(r*.55,0);cx.lineTo(r*.82,-r*.3);
+   }
+   cx.strokeStyle="rgba(90,170,220,.55)";cx.lineWidth=2.6;cx.stroke();
+   cx.strokeStyle="rgba(255,255,255,.98)";cx.lineWidth=1.3;cx.stroke();
+   cx.restore();
+  }
+  raf=requestAnimationFrame(draw);
+ }
+ function apply(){cancelAnimationFrame(raf);cv.style.display=on?"block":"none";$("snowBtn").style.opacity=on?1:.5;if(on)draw()}
+ window.toggleSnow=()=>{on=!on;try{localStorage.setItem("sp_snow",on?"1":"0")}catch(e){}apply()};
+ let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;size()}});
+ size();apply();
+})();
+applySite();buildFilters();renderProducts();setupCompare();saveCart();
+</script>
+</body>
+</html>
